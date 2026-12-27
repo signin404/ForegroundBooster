@@ -1,0 +1,20 @@
+{
+  "_comment": "MemoryHotPartition 规则模式配置。Safety 为全局安全参数;Partitions 数组定义各内存分区。Match 支持 ProcessName(进程名通配)/Path(完整映像路径通配)/CommandLine(命令行通配)。通配符为 PowerShell -like 语法(* 任意,? 单字符),忽略大小写。",
+
+  "Safety": {
+    "MinSystemAvailableMB": 512,
+    "MaxSystemReservePercent": 90,
+    "MoveBatchPages": 262144
+  },
+
+  "Partitions": [
+    {
+      "Name": "Game",
+      "ReserveMB": 24576,
+      "Rules": [
+        { "Match": "ProcessName", "Pattern": "Game*" },
+        { "Match": "Path", "Pattern": "D:\\Game\\*" }
+      ]
+    }
+  ]
+}
